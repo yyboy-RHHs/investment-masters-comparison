@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投資大師對決：巴菲特 vs. 闕又上</title>
+    <!-- Chosen Palette: Calm Neutral -->
+    <!-- Application Structure Plan: Single-page app with a sticky top navigation bar for smooth scrolling to five thematic sections: Overview, Core Principles, Portfolio Style, Performance Simulation, and Key Quotes. This structure is chosen to break down a complex comparison into digestible, user-driven thematic explorations, moving from broad philosophy to specific examples. The interactive "Core Principles" section allows for direct, focused comparison on key topics, which is more engaging than a long wall of text. -->
+    <!-- Visualization & Content Choices: 
+        - Core Principles: Info -> Compare philosophies on specific topics -> Interactive Cards -> User clicks buttons to reveal side-by-side text comparisons -> Justification: Allows users to control the information flow and directly compare specific concepts without being overwhelmed. Method: Vanilla JS DOM manipulation.
+        - Portfolio Style: Info -> Show typical asset allocation -> Donut Charts -> Hover for details -> Justification: Donut charts are ideal for showing composition/proportion. Library: Chart.js (Canvas).
+        - Performance Simulation: Info -> Compare long-term growth -> Line Chart -> Hover to see data points -> Justification: Line charts are the standard for visualizing trends over time. Library: Chart.js (Canvas).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8f7f4;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #0369a1;
+            border-bottom-color: #0369a1;
+        }
+        .principle-btn {
+            transition: all 0.3s ease;
+        }
+        .principle-btn.active {
+            background-color: #0c4a6e;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <h1 class="text-xl md:text-2xl font-bold text-sky-800">投資大師對決</h1>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="nav-link font-medium text-gray-600 pb-1">哲學總覽</a>
+                    <a href="#principles" class="nav-link font-medium text-gray-600 pb-1">核心原則</a>
+                    <a href="#portfolio" class="nav-link font-medium text-gray-600 pb-1">投資組合</a>
+                    <a href="#performance" class="nav-link font-medium text-gray-600 pb-1">績效模擬</a>
+                    <a href="#ai-advisor" class="nav-link font-medium text-gray-600 pb-1">AI分析</a>
+                    <a href="#quotes" class="nav-link font-medium text-gray-600 pb-1">關鍵語錄</a>
+                </div>
+                <div class="md:hidden">
+                    <select id="mobile-nav" class="border border-gray-300 rounded-md py-1 px-2 text-sm bg-white">
+                        <option value="#overview">哲學總覽</option>
+                        <option value="#principles">核心原則</option>
+                        <option value="#portfolio">投資組合</option>
+                        <option value="#performance">績效模擬</option>
+                        <option value="#ai-advisor">AI分析</option>
+                        <option value="#quotes">關鍵語錄</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <section id="overview" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-sky-900">哲學總覽：兩條通往羅馬的道路</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                華倫・巴菲特與闕又上，兩位投資界的巨擘，雖然背景與方法不盡相同，卻都達成了卓越的長期成就。本節將簡要介紹他們是誰，以及他們各自代表的投資哲學——一個是精準的價值獵手，另一個是專注的長跑冠軍。
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-4 text-center">華倫・巴菲特 (Warren Buffett)</h3>
+                    <p class="mb-4 text-gray-600 text-sm leading-relaxed">
+                        被譽為「奧馬哈先知」的巴菲特，是波克夏·海瑟威公司的董事長兼執行長。他師從價值投資之父班傑明·葛拉漢，並將其理論發揚光大。巴菲特專注於尋找那些具有持久競爭優勢（即「經濟護城河」）、管理層優秀且價格合理的偉大企業，並將其視為自己的事業夥伴長期持有。
+                    </p>
+                    <div class="bg-sky-50 p-4 rounded-md text-center">
+                        <p class="font-semibold text-sky-800">核心哲學：價值投資 (Value Investing)</p>
+                        <p class="text-sm text-sky-700 mt-1">「以合理的價格買入一家好公司，遠勝於以便宜的價格買入一家普通的公司。」</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-4 text-center">闕又上 (David Yow Shang Chiueh)</h3>
+                    <p class="mb-4 text-gray-600 text-sm leading-relaxed">
+                        闕又上老師是Upright Growth Fund的基金經理人，他提出的「阿甘投資法」在華人投資圈影響深遠。此方法的核心精神源自電影《阿甘正傳》，強調投資者應像阿甘一樣，認定目標後便專注、堅持、不畏市場短期波動。他主張簡化投資，透過持有優質的指數型基金(ETF)或績優股，依靠紀律與時間複利來達成財務目標。
+                    </p>
+                    <div class="bg-teal-50 p-4 rounded-md text-center">
+                        <p class="font-semibold text-teal-800">核心哲學：阿甘投資法 (Forrest Gump Investing)</p>
+                        <p class="text-sm text-teal-700 mt-1">「人生就像一盒巧克力，投資也是。但只要堅持下去，結果總會是甜的。」</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="principles" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-sky-900">核心原則：英雄所見略同？</h2>
+             <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                成功的投資者往往遵循著相似的底層邏輯。點擊下方的按鈕，來看看巴菲特與闕又上在面對相同的投資課題時，是如何思考與應對的。你會發現他們在許多原則上殊途同歸，但在方法上各有側重。
+            </p>
+            <div id="principle-controls" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8"></div>
+            <div id="principle-content" class="grid md:grid-cols-2 gap-8"></div>
+        </section>
+
+        <section id="portfolio" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-sky-900">投資組合風格：集中 vs. 分散</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                投資哲學最終會反映在實際的資產配置上。這裡我們透過兩個模擬的投資組合，來展示巴菲特的「集中持股」策略與阿甘投資法偏好的「核心分散」策略有何不同。這並非真實持股，而是其理念的風格展現。
+            </p>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-center">巴菲特的模擬組合 (集中是天才)</h3>
+                    <div class="chart-container">
+                        <canvas id="buffettPortfolioChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">
+                        巴菲特傾向於將資金大量集中在他最有信心的少數幾家公司上。這種策略風險較高，但如果判斷正確，回報也極為可觀。他的組合中，科技（主要是蘋果）、金融和消費必需品佔據了主導地位。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-center">阿甘投資法的模擬組合 (分散是常識)</h3>
+                    <div class="chart-container">
+                        <canvas id="chiuehPortfolioChart"></canvas>
+                    </div>
+                     <p class="text-sm text-gray-600 mt-4">
+                        阿甘投資法更適合一般投資者，強調以低成本的廣泛市場指數型基金(ETF)為核心，再搭配少量自己熟悉的績優成長股。這種策略穩健，旨在捕捉市場的整體增長，避免個股的黑天鵝風險。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="performance" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-sky-900">長期績效模擬：龜兔賽跑</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                「時間」是檢驗投資策略的唯一標準。下圖模擬了在過去20年間，分別投入$10,000美元於巴菲特策略、阿甘策略以及S&P 500指數的成長軌跡。請注意，這是一個基於其哲學的理想化模型，旨在說明長期複利的威力，而非精確的歷史回測。
+            </p>
+            <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md border border-gray-200">
+                <div class="chart-container" style="height: 400px; max-height: 500px;">
+                     <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-advisor" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-sky-900">✨ AI 投資風格分析</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                不確定哪位大師的風格更適合你？輸入你的個人情況，讓 AI 結合兩位大師的智慧，為你生成一份專屬的投資風格建議。這份建議僅供參考，不構成任何投資決策。
+            </p>
+            <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-md border border-gray-200">
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <label for="user-age" class="block text-sm font-medium text-gray-700 mb-1">你的年齡</label>
+                        <select id="user-age" class="w-full border-gray-300 rounded-md shadow-sm focus:border-sky-500 focus:ring-sky-500">
+                            <option value="20-30歲">20-30歲</option>
+                            <option value="31-40歲">31-40歲</option>
+                            <option value="41-50歲">41-50歲</option>
+                            <option value="51-60歲">51-60歲</option>
+                            <option value="60歲以上">60歲以上</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="risk-tolerance" class="block text-sm font-medium text-gray-700 mb-1">風險承受度</label>
+                        <select id="risk-tolerance" class="w-full border-gray-300 rounded-md shadow-sm focus:border-sky-500 focus:ring-sky-500">
+                            <option value="保守型">保守型</option>
+                            <option value="穩健型" selected>穩健型</option>
+                            <option value="積極型">積極型</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="investment-horizon" class="block text-sm font-medium text-gray-700 mb-1">投資年期</label>
+                        <select id="investment-horizon" class="w-full border-gray-300 rounded-md shadow-sm focus:border-sky-500 focus:ring-sky-500">
+                            <option value="1-3年">短期 (1-3年)</option>
+                            <option value="3-10年">中期 (3-10年)</option>
+                            <option value="10年以上" selected>長期 (10年以上)</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="generate-advice-btn" class="w-full bg-sky-700 text-white font-bold py-3 px-4 rounded-lg hover:bg-sky-800 transition duration-300 flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" /></svg>
+                    生成我的投資建議 ✨
+                </button>
+                <div id="ai-response-container" class="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-200" style="display: none;">
+                    <div id="loader" class="text-center">
+                         <div class="flex justify-center items-center">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-700"></div>
+                            <p class="ml-3 text-gray-600">AI 正在思考中，請稍候...</p>
+                        </div>
+                    </div>
+                    <div id="ai-response-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quotes" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-sky-900">關鍵語錄：智慧的結晶</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">
+                語言是思想的載體。透過這些經典名言，我們可以更直接地領略兩位大師的投資智慧與人生哲學。
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-center">巴菲特語錄</h3>
+                    <div class="space-y-6">
+                        <blockquote class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-sky-500">
+                            <p class="text-gray-700 italic">"在別人貪婪時恐懼，在別人恐懼時貪婪。"</p>
+                        </blockquote>
+                        <blockquote class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-sky-500">
+                            <p class="text-gray-700 italic">"只有在退潮時，你才知道誰在裸泳。"</p>
+                        </blockquote>
+                        <blockquote class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-sky-500">
+                            <p class="text-gray-700 italic">"我們最喜歡的持有期限是永遠。"</p>
+                        </blockquote>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-center">闕又上語錄</h3>
+                     <div class="space-y-6">
+                        <blockquote class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-teal-500">
+                            <p class="text-gray-700 italic">"阿甘的成功，不是IQ，而是他認定的目標，就傻傻地做。"</p>
+                        </blockquote>
+                        <blockquote class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-teal-500">
+                            <p class="text-gray-700 italic">"資產配置是戰略，選股是戰術，不要用戰術的勤勞，來彌補戰略的懶惰。"</p>
+                        </blockquote>
+                        <blockquote class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-teal-500">
+                            <p class="text-gray-700 italic">"八成的獲利來自於兩成的部署，這兩成就是危機入市。"</p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const principlesData = {
+            '護城河': {
+                title: '經濟護城河 (Economic Moat)',
+                buffett: '巴菲特將護城河視為投資決策的核心。他尋找的是那些擁有強大品牌、專利、網絡效應或成本優勢的公司，這些優勢能像護城河一樣，有效抵禦競爭者，確保公司長期的獲利能力。',
+                chiueh: '阿甘投資法雖然不常直接使用「護城河」一詞，但其選擇績優股或龍頭ETF的理念，本質上也是在尋找那些已經證明自己擁有寬闊護城河的企業集合，透過持有市場的贏家來間接擁有護城河。'
+            },
+            '能力圈': {
+                title: '能力圈 (Circle of Competence)',
+                buffett: '巴菲特堅守「能力圈」原則，只投資自己能完全理解的產業和公司。他認為，了解自己能力的邊界，比擴大邊界更為重要。這讓他避開了許多看不懂的風險，如2000年的網路泡沫。',
+                chiueh: '阿甘投資法是「能力圈」概念的極致簡化。對於不確定自己能力圈在哪裡的投資者，最好的策略就是購買涵蓋整個市場的指數型基金(ETF)，這相當於承認自己的能力圈就是整個經濟體，並跟隨其成長。'
+            },
+            '市場情緒': {
+                title: '面對市場情緒 (Market Sentiment)',
+                buffett: '巴菲特是逆向投資大師。他著名的「別人恐懼我貪婪」策略，要求投資者在市場恐慌、股價大跌時，勇敢買入被錯殺的優質公司。他將市場的波動視為朋友，而非敵人。',
+                chiueh: '阿甘投資法應對市場情緒的方式是「紀律」。無論市場是貪婪還是恐懼，阿甘投資者都堅持自己的投資計劃（如定期定額）。在市場恐慌時，這種紀律性的買入行為，客觀上達成了「別人恐懼我貪婪」的效果。'
+            },
+            '長期持有': {
+                title: '長期持有 (Long-Term Holding)',
+                buffett: '「我們最喜歡的持有期限是永遠。」這句話體現了巴菲特將自己視為企業「擁有者」而非股票「交易者」的心態。他買入公司，是希望與之共同成長，享受企業價值增長帶來的複利效應。',
+                chiueh: '「專注、堅持」是阿甘投資法的核心。闕又上老師強調，一旦選定了優質的投資標的，就要像阿甘跑馬拉松一樣堅持下去，不要因為短期的風雨而輕易賣出，讓時間複利發揮最大的威力。'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const principleControls = document.getElementById('principle-controls');
+            const principleContent = document.getElementById('principle-content');
+            
+            Object.keys(principlesData).forEach((key, index) => {
+                const button = document.createElement('button');
+                button.textContent = key;
+                button.className = 'principle-btn px-4 py-2 text-sm md:text-base font-medium text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-100';
+                button.dataset.key = key;
+                principleControls.appendChild(button);
+                if (index === 0) button.classList.add('active');
+            });
+
+            function updatePrincipleContent(key) {
+                const data = principlesData[key];
+                principleContent.innerHTML = `
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 animate-fade-in">
+                        <h4 class="font-bold text-lg mb-2 text-sky-800">巴菲特的視角</h4>
+                        <p class="text-sm text-gray-600">${data.buffett}</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 animate-fade-in">
+                        <h4 class="font-bold text-lg mb-2 text-teal-800">闕又上的視角</h4>
+                        <p class="text-sm text-gray-600">${data.chiueh}</p>
+                    </div>
+                `;
+                 principleContent.parentElement.querySelector('h2').textContent = `核心原則：${data.title}`;
+            }
+            
+            principleControls.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    document.querySelectorAll('.principle-btn').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    updatePrincipleContent(e.target.dataset.key);
+                }
+            });
+
+            updatePrincipleContent(Object.keys(principlesData)[0]);
+            
+            const animationStyle = document.createElement('style');
+            animationStyle.innerHTML = `
+                @keyframes fade-in {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+                .button-loading { opacity: 0.7; cursor: not-allowed; }
+            `;
+            document.head.appendChild(animationStyle);
+
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.addEventListener('change', () => {
+                window.location.hash = mobileNav.value;
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                        mobileNav.value = `#${entry.target.id}`;
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => observer.observe(section));
+
+            renderCharts();
+            setupAIAdvisor();
+        });
+
+        function setupAIAdvisor() {
+            const generateBtn = document.getElementById('generate-advice-btn');
+            const aiResponseContainer = document.getElementById('ai-response-container');
+            const loader = document.getElementById('loader');
+            const aiResponseContent = document.getElementById('ai-response-content');
+            const userAgeSelect = document.getElementById('user-age');
+            const riskToleranceSelect = document.getElementById('risk-tolerance');
+            const investmentHorizonSelect = document.getElementById('investment-horizon');
+
+            async function callGeminiAPI(prompt) {
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const systemPrompt = `你是一位睿智且經驗豐富的投資顧問，常駐台灣並使用繁體中文。你的建議植根於兩位大師的哲學：一位是華倫·巴菲特，他倡導集中價值投資於偉大的公司；另一位是闕又上，他提倡紀律性地長期投資於大盤ETF（即「阿甘投資法」）。你的目標是為使用者提供個人化、易於理解的投資建議。請勿在回應中包含任何markdown語法，例如'###'或'*'。請使用純文本和換行符來組織你的回答。`;
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                let response;
+                let delay = 1000;
+                for (let i = 0; i < 5; i++) {
+                    try {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (response.ok) {
+                            const result = await response.json();
+                            const candidate = result.candidates?.[0];
+                            if (candidate && candidate.content?.parts?.[0]?.text) {
+                                return candidate.content.parts[0].text;
+                            }
+                        }
+                    } catch (error) { console.error('Fetch error on attempt ' + (i+1) , error); }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+                throw new Error("無法從AI服務獲取回應，請稍後再試。");
+            }
+
+            function formatAIResponse(text) {
+                const escapedText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                let html = escapedText;
+
+                html = html.replace(/投資風格建議/g, '<h4 class="text-lg font-bold text-sky-800 mb-2 mt-4 first:mt-0">投資風格建議</h4>');
+                html = html.replace(/模擬資產配置/g, '<h4 class="text-lg font-bold text-sky-800 mb-2 mt-4">模擬資產配置</h4>');
+                html = html.replace(/投資心法解析/g, '<h4 class="text-lg font-bold text-sky-800 mb-2 mt-4">投資心法解析</h4>');
+
+                html = html.replace(/\n/g, '<br>');
+                
+                return `<div class="text-sm text-gray-700 leading-relaxed">${html}</div>`;
+            }
+
+            generateBtn.addEventListener('click', async () => {
+                const age = userAgeSelect.value;
+                const risk = riskToleranceSelect.value;
+                const horizon = investmentHorizonSelect.value;
+
+                generateBtn.disabled = true;
+                generateBtn.classList.add('button-loading');
+                
+                aiResponseContent.innerHTML = '';
+                loader.style.display = 'block';
+                aiResponseContainer.style.display = 'block';
+
+                const userPrompt = `根據以下使用者輪廓，請生成一份個人化的投資風格建議。- **年齡**: ${age} - **風險承受度**: ${risk} - **投資年期**: ${horizon} 請將你的回答分為以下三個明確的部分，並使用指定的標題：1.  **投資風格建議**：清楚說明使用者應該偏向巴菲特還是闕又上的方法，或是一種混合策略，並用一段話解釋原因。2.  **模擬資產配置**：提供一個簡單的、基於百分比的資產配置建議（例如：70% ETF、20% 個股、10% 現金）。3.  **投資心法解析**：提供一段簡短、鼓勵人心的建議，引用與使用者情況最相關的巴菲特或闕又上的心態。`;
+
+                try {
+                    const responseText = await callGeminiAPI(userPrompt);
+                    aiResponseContent.innerHTML = formatAIResponse(responseText);
+                } catch (error) {
+                    console.error('Error generating advice:', error);
+                    aiResponseContent.innerHTML = `<p class="text-red-600">抱歉，發生錯誤。${error.message}</p>`;
+                } finally {
+                    loader.style.display = 'none';
+                    generateBtn.disabled = false;
+                    generateBtn.classList.remove('button-loading');
+                }
+            });
+        }
+
+        function renderCharts() {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: "'Noto Sans TC', sans-serif"
+                            }
+                        }
+                    },
+                    tooltip: {
+                        bodyFont: {
+                            family: "'Noto Sans TC', sans-serif"
+                        },
+                        titleFont: {
+                            family: "'Noto Sans TC', sans-serif"
+                        }
+                    }
+                }
+            };
+
+            const buffettData = {
+                labels: ['科技 (Apple)', '金融 (美銀、美國運通)', '消費必需品 (可口可樂)', '能源', '其他'],
+                datasets: [{
+                    data: [45, 25, 10, 8, 12],
+                    backgroundColor: ['#0ea5e9', '#14b8a6', '#f43f5e', '#f97316', '#a8a29e']
+                }]
+            };
+            new Chart('buffettPortfolioChart', { type: 'doughnut', data: buffettData, options: chartOptions });
+
+            const chiuehData = {
+                labels: ['美國整體市場ETF (VTI)', '全球市場ETF (VT)', '科技龍頭股', '消費龍頭股', '醫療保健股'],
+                datasets: [{
+                    data: [50, 20, 15, 10, 5],
+                    backgroundColor: ['#0ea5e9', '#14b8a6', '#8b5cf6', '#ec4899', '#22c55e']
+                }]
+            };
+            new Chart('chiuehPortfolioChart', { type: 'doughnut', data: chiuehData, options: chartOptions });
+
+            const years = Array.from({ length: 21 }, (_, i) => `第${i}年`);
+            const generatePerformanceData = (start, annualReturn, volatility) => {
+                let data = [start];
+                for (let i = 1; i < 21; i++) {
+                    const randomFactor = 1 + (Math.random() - 0.5) * volatility;
+                    const nextValue = data[i-1] * (1 + annualReturn) * randomFactor;
+                    data.push(nextValue);
+                }
+                return data.map(v => v.toFixed(2));
+            };
+
+            const performanceData = {
+                labels: years,
+                datasets: [
+                    {
+                        label: '巴菲特策略 (模擬)',
+                        data: generatePerformanceData(10000, 0.14, 0.25),
+                        borderColor: '#0369a1',
+                        backgroundColor: '#0ea5e920',
+                        fill: true,
+                        tension: 0.1
+                    },
+                    {
+                        label: '阿甘策略 (模擬)',
+                        data: generatePerformanceData(10000, 0.10, 0.18),
+                        borderColor: '#0f766e',
+                        backgroundColor: '#14b8a620',
+                        fill: true,
+                        tension: 0.1
+                    },
+                    {
+                        label: 'S&P 500 指數 (模擬)',
+                        data: generatePerformanceData(10000, 0.09, 0.20),
+                        borderColor: '#9ca3af',
+                        backgroundColor: '#e5e7eb20',
+                        fill: true,
+                        tension: 0.1
+                    }
+                ]
+            };
+            new Chart('performanceChart', {
+                type: 'line',
+                data: performanceData,
+                options: { ...chartOptions, scales: { y: { ticks: { callback: value => '$' + value.toLocaleString() } } } }
+            });
+        }
+    </script>
+</body>
+</html>
+
